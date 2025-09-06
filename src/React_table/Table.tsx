@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { COLUMNS } from "./Columns";
 import { MOCK_DATA } from "./MOCK_DATA";
+import './table.css';
 
 // instace to create table.
 import { useTable } from "react-table";
@@ -26,7 +27,7 @@ const Table = () => {
   // create a basic table structure using HTML
   return (
     <div>
-      <table {...getTableBodyProps()}>
+      <table {...getTableProps()}>
         <thead>
           {headerGroups.map((headerGroup) => (
             <tr {...headerGroup.getHeaderGroupProps()}>
@@ -36,22 +37,20 @@ const Table = () => {
             </tr>
           ))}
         </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>James </td>
-            <td>Martin</td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>James </td>
-            <td>Martin</td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>James </td>
-            <td>Martin</td>
-          </tr>
+        <tbody {...getTableBodyProps()}>
+          {rows.map((row) => {
+            prepareRow(row);
+
+            return (
+              <tr {...row.getRowProps()}>
+                {row.cells.map((cell) => {
+                  return (
+                    <td {...cell.getCellProps()}> {cell.render("Cell")}</td>
+                  );
+                })}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

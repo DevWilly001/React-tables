@@ -1,36 +1,36 @@
 
 interface ColumnsTypes{
     Header:string;
-    accessors:string
+    accessor:string
 }
 
 export const COLUMNS: ColumnsTypes[] = [
   {
     Header: "ID", // will show the column label
-    accessors: "id", // takes the name passed from the database for the relevant column.
+    accessor: "id", // takes the name passed from the database for the relevant column.
   },
   {
     Header: "First Name",
-    accessors: "first_name",
+    accessor: "first_name",
   },
   {
     Header: "Last Name",
-    accessors: "last_name",
+    accessor: "last_name",
   },
   {
     Header: "Email",
-    accessors: "email",
+    accessor: "email",
   },
   {
     Header: "Gender",
-    accessors: "gender",
+    accessor: "gender",
   },
   {
     Header: "Age",
-    accessors: "age",
+    accessor: "age",
   },
   {
     Header: "Phone",
-    accessors: "telephone_number",
+    accessor: "telephone_number",
   },
 ];
