@@ -1,29 +1,37 @@
 import { useMemo } from "react";
 import { COLUMNS } from "./Columns";
 import { MOCK_DATA } from "./MOCK_DATA";
-import './table.css';
+import "./table.css";
 
 // instace to create table.
-import { useTable } from "react-table";
+import { useSortBy, useTable } from "react-table";
 
 const Table = () => {
   const columns = useMemo(() => COLUMNS, []);
   const data = useMemo(() => MOCK_DATA, []);
 
   // create a table  instance.
-  const tableInstance = useTable({
-    // here you define the columns and the rows(data)
-    // but due to the issue of re-rendering, its recommended you memoize the data before using it here.
-    // this is so as to prevent recalculation of the complex sorting functions of react table every time the application re-renders.
-    // overcome this by using useMemo();
-    columns,
-    data,
-  });
+  const {
+    getTableProps,
+    getTableBodyProps,
+    headerGroups,
+    rows,
+    prepareRow,
+    footerGroups,
+  } = useTable(
+    {
+      // here you define the columns and the rows(data)
+      // but due to the issue of re-rendering, its recommended you memoize the data before using it here.
+      // this is so as to prevent recalculation of the complex sorting functions of react table every time the application re-renders.
+      // overcome this by using useMemo();
+      columns,
+      data,
+    },
+    // pass the sorting functionality under useTable, in this section.
+    useSortBy
+  );
 
-  // destrucuture functions from the tableInstance  provided by useTable
-
-  const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
-    tableInstance;
+  // destrucuture functions from the tableInstance  provided by useTabl
   // create a basic table structure using HTML
   return (
     <div>
@@ -52,6 +60,15 @@ const Table = () => {
             );
           })}
         </tbody>
+        <tfoot>
+          {footerGroups.map((footerGroup) => (
+            <tr {...footerGroup.getFooterGroupProps()}>
+              {footerGroup.headers.map((column) => (
+                <td {...column.getFooterProps()}>{column.render("Footer")}</td>
+              ))}
+            </tr>
+          ))}
+        </tfoot>
       </table>
     </div>
   );
