@@ -1,12 +1,12 @@
-interface MockDataTypes {
+export interface MockDataTypes {
   id: number;
   first_name: string;
   last_name: string;
   email: string;
   gender: string;
   age: number;
-  telephone_number:string;
-  created_on:string
+  telephone_number: string;
+  created_on: string;
 }
 
 export const MOCK_DATA:MockDataTypes[] = [

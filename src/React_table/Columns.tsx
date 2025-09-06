@@ -1,10 +1,9 @@
 
-interface ColumnsTypes{
-    Header:string;
-    accessor:string
-}
+import { Column } from "react-table";
+import { MockDataTypes } from "./MOCK_DATA";
 
-export const COLUMNS: ColumnsTypes[] = [
+
+export const COLUMNS: Column<MockDataTypes>[] = [
   {
     Header: "ID", // will show the column label
     accessor: "id", // takes the name passed from the database for the relevant column.
