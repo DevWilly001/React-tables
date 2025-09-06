@@ -4,7 +4,7 @@ import { MOCK_DATA } from "./MOCK_DATA";
 import "./table.css";
 
 // instace to create table.
-import { useSortBy, useTable, useGlobalFilter } from "react-table";
+import { useSortBy, useTable, useGlobalFilter, useFilters } from "react-table";
 import GlobalFilters from "../components/GlobalFilters";
 
 const Filtering = () => {
@@ -31,6 +31,7 @@ const Filtering = () => {
       data,
     },
     // pass the sorting functionality under useTable, in this section.
+    useFilters,
     useGlobalFilter,
     useSortBy
   );
@@ -49,7 +50,10 @@ const Filtering = () => {
           {headerGroups.map((headerGroup) => (
             <tr {...headerGroup.getHeaderGroupProps()}>
               {headerGroup.headers.map((column) => (
-                <th {...column.getHeaderProps()}>{column.render("Header")}</th>
+                <th {...column.getHeaderProps()}>{column.render("Header")}
+                <div>{column.canFilter ? column.render('Filter') : null}</div>
+                </th>
+
               ))}
             </tr>
           ))}
