@@ -6,8 +6,8 @@ interface ColumnsTypes{
 
 export const COLUMNS: ColumnsTypes[] = [
   {
-    Header: "ID",
-    accessors: "id",
+    Header: "ID", // will show the column label
+    accessors: "id", // takes the name passed from the database for the relevant column.
   },
   {
     Header: "First Name",
