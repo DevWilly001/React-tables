@@ -24,6 +24,7 @@ const PaginationTable = () => {
     state,
     gotoPage,
     pageCount,
+    setPageSize,
     prepareRow,
   } = useTable(
     {
@@ -42,7 +43,7 @@ const PaginationTable = () => {
   // create a basic table structure using HTML
 
   //descructure page index
-  const { pageIndex } = state;
+  const { pageIndex, pageSize } = state;
 
   return (
     <div>
@@ -85,6 +86,14 @@ const PaginationTable = () => {
           }}
     
     />
+
+    <select value={pageSize}  onChange={e => setPageSize(Number(e.target.value))}>{
+        [10, 25, 50].map((pageSize) => (
+            <option key={pageSize} value={pageSize}>show {pageSize}</option>
+        ))
+        }
+
+    </select>
         <span>
           Page{" "}
           <strong>
